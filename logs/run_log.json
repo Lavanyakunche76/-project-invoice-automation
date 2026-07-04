@@ -1,0 +1,66 @@
+[
+  {
+    "step_id": "fetch_vendor_master",
+    "description": "Pull vendor master",
+    "status": "SUCCESS",
+    "detail": "8 vendors",
+    "duration_sec": 0.006,
+    "timestamp": "2026-07-04T06:39:52"
+  },
+  {
+    "step_id": "fetch_purchase_orders",
+    "description": "Pull purchase orders",
+    "status": "SUCCESS",
+    "detail": "500 POs",
+    "duration_sec": 0.009,
+    "timestamp": "2026-07-04T06:39:52"
+  },
+  {
+    "step_id": "fetch_pending_invoices",
+    "description": "Pull pending invoices",
+    "status": "SUCCESS",
+    "detail": "435 invoices",
+    "duration_sec": 0.005,
+    "timestamp": "2026-07-04T06:39:52"
+  },
+  {
+    "step_id": "resolve_vendor_identity",
+    "description": "Fuzzy vendor name resolution",
+    "status": "SUCCESS",
+    "detail": "347/435 vendor names resolved (threshold=0.82)",
+    "duration_sec": 0.104,
+    "timestamp": "2026-07-04T06:39:52"
+  },
+  {
+    "step_id": "three_way_match",
+    "description": "Invoice-PO-Vendor matching",
+    "status": "SUCCESS",
+    "detail": "254/435 fully matched",
+    "duration_sec": 0.0,
+    "timestamp": "2026-07-04T06:39:52"
+  },
+  {
+    "step_id": "classify_exceptions",
+    "description": "Bucket invoices by disposition",
+    "status": "SUCCESS",
+    "detail": "{\"REJECTED\": 56, \"AUTO_APPROVED\": 254, \"NEEDS_REVIEW\": 125}",
+    "duration_sec": 0.001,
+    "timestamp": "2026-07-04T06:39:52"
+  },
+  {
+    "step_id": "route_for_approval",
+    "description": "Route exceptions to department queues",
+    "status": "SUCCESS",
+    "detail": "125 items routed across 5 departments",
+    "duration_sec": 0.0,
+    "timestamp": "2026-07-04T06:39:52"
+  },
+  {
+    "step_id": "log_audit_trail",
+    "description": "Persist run results",
+    "status": "SUCCESS",
+    "detail": "data/reconciliation_results.json written",
+    "duration_sec": 0.005,
+    "timestamp": "2026-07-04T06:39:52"
+  }
+]

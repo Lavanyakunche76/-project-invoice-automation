@@ -1,0 +1,13 @@
+{
+  "total_invoices": 435,
+  "straight_through_processing_rate": 0.5839,
+  "dispositions": {
+    "REJECTED": 56,
+    "AUTO_APPROVED": 254,
+    "NEEDS_REVIEW": 125
+  },
+  "estimated_manual_minutes": 5220,
+  "estimated_automated_minutes": 674.0,
+  "estimated_time_saved_pct": 0.8709,
+  "avg_vendor_match_score": 0.901
+}

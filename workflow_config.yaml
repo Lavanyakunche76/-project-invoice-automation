@@ -1,0 +1,47 @@
+workflow_name: "Invoice-to-Payment Reconciliation"
+description: >
+  Automates three-way matching (Invoice vs Purchase Order vs Vendor Master)
+  for incoming vendor invoices, using fuzzy AI-assisted vendor name resolution
+  to handle real-world data inconsistencies before routing exceptions for
+  manual review.
+trigger: "scheduled_daily"
+steps:
+  - id: fetch_vendor_master
+    action: api_call
+    endpoint: /api/v1/vendor-master
+    description: "Pull system-of-record vendor list"
+
+  - id: fetch_purchase_orders
+    action: api_call
+    endpoint: /api/v1/purchase-orders
+    description: "Pull open purchase orders"
+
+  - id: fetch_pending_invoices
+    action: api_call
+    endpoint: /api/v1/invoices/pending
+    description: "Pull invoices submitted via vendor portal"
+
+  - id: resolve_vendor_identity
+    action: ai_fuzzy_match
+    description: >
+      Match free-text invoice vendor names against the vendor master using
+      string-similarity scoring, since vendor portals rarely enforce
+      standardized naming.
+    similarity_threshold: 0.82
+
+  - id: three_way_match
+    action: match
+    description: "Match Invoice -> PO -> Vendor on reference, quantity, and amount"
+    tolerance_pct: 0.02
+
+  - id: classify_exceptions
+    action: classify
+    description: "Bucket each invoice into Auto-Approved / Needs Review / Rejected"
+
+  - id: route_for_approval
+    action: route
+    description: "Send Needs Review items to the owning department queue"
+
+  - id: log_audit_trail
+    action: log
+    description: "Persist a full run log for audit/compliance traceability"
